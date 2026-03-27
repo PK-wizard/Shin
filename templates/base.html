@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <title>SHINORI</title>
+    <style>
+•⁠  ⁠{ margin:0; padding:0; box-sizing:border-box; }
+body { background:#12101e; color:#e0d4ff; display:flex; }
+
+.sidebar {
+  width:220px; background:#0e0c1a;   /* darker than main */
+  border-right:1px solid rgba(130,60,255,0.2);
+  display:flex; flex-direction:column; min-height:100vh;
+}
+.profile-area {
+  display:flex; align-items:center; gap:12px;
+  padding-bottom:18px;
+  border-bottom:1px solid rgba(130,60,255,0.2);
+}
+.avatar { width:56px; height:56px; border-radius:50%;
+  font-size:26px; }          /* headphone emoji */
+.profile-btn {
+  font-size:12px; font-weight:700; letter-spacing:2px;
+  color:#c89fff; border:1.5px solid rgba(130,60,255,0.55);
+  padding:5px 11px; border-radius:4px;
+}
+.nav-link { display:block; font-size:14px; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase; }
+.nav-link.active { background:rgba(130,60,255,0.18); }
+.nav-section::after { flex:1; height:1px;   /* the ——— line */
+  background:rgba(255,255,255,0.1); }
+.logout-link { margin-top:auto; }  /* pins to bottom */
+</style></head><body>
+<div class="sidebar">
+  <div class="profile-area">
+    <div class="avatar">🎧</div>
+    <a class="profile-btn">PROFILE</a>
+  </div>
+  <a href="/dashboard/" class="nav-link active">Dashboard</a>
+  <a href="#" class="nav-link">My Tasks</a>
+  <a href="#" class="nav-link">Calendar</a>
+  <div class="nav-section">Organize</div>
+  <a href="#" class="nav-link">Priorities</a>
+  <a href="#" class="nav-link">Categories</a>
+  <a href="/accounts/logout/" class="logout-link">Logout</a>
+</div>
+<div class="main">{% block content %}{% endblock %}</div>
+</body></html>

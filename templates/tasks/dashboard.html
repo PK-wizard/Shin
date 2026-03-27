@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block nav_dash %}active{% endblock %}
+{% block content %}
+
+<!-- HEADER -->
+<div class="header">
+  <div class="shinori-title">SHIN<span class="thin">ORI</span></div>
+  <div class="tagline">⚔ SLAY YOUR TASKS , ONE BY ONE</div>
+  <div class="deco-right">あえうおかきくけこさしすせそ</div>
+</div>
+
+<!-- STAT CARDS (characters peek above) -->
+<div class="stat-row">
+  <div class="stat-card">
+    <div class="stat-char">🧑</div>  <-- positioned above card
+    <div class="stat-num">{{ total }}</div>
+    <div class="stat-lbl">Total</div>
+  </div>
+  <!-- card 2: remaining, card 3: slayed -->
+</div>
+
+<!-- ADD TASK FORM -->
+<form method="post" action="/add-task/">
+  {% csrf_token %}
+  <input class="victim-input" name="title"
+         placeholder="NAME YOUR NEXT VICTIM......">
+  <button type="submit" class="slay-btn">⚔ SLAY</button>
+</form>
+
+<!-- FILTER TABS -->
+<div class="filter-row">
+  <a href="?filter=all"
+     class="filter-btn {% if filter == 'all' %}active{% endif %}">ALL</a>
+  <a href="?filter=slayed"
+     class="filter-btn {% if filter == 'slayed' %}active{% endif %}">SLAYED</a>
+  <a href="?filter=alive"
+     class="filter-btn {% if filter == 'alive' %}active{% endif %}">ALIVE</a>
+</div>
+
+<!-- TASK CARDS -->
+<div class="task-list">
+  {% for task in tasks %}
+  <div class="task-card {% if task.is_done %}slayed{% endif %}">
+    <a href="/toggle-task/{{ task.id }}/"
+       class="circle-btn {% if task.is_done %}done{% endif %}">
+      {% if task.is_done %}✓{% endif %}
+    </a>
+    <span class="task-title">{{ task.title }}</span>
+    <div class="task-right">
+      <div class="priority-dot"></div>  <-- red dot
+      <a href="/delete-task/{{ task.id }}/" class="del-btn">✕</a>
+    </div>
+  </div>
+  {% empty %}
+  <div class="empty">No missions yet. Name your first victim above.</div>
+  {% endfor %}
+</div>
+{% endblock %}
